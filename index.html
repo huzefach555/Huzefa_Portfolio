@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huzefa | Creative Web Developer & UI Designer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Shorter Loading Screen -->
+    <div id="preloader">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <svg viewBox="0 0 100 100" width="80" height="80">
+            <defs>
+              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-primary)" />
+                <stop offset="100%" stop-color="var(--accent-secondary)" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad)" stroke-width="4" class="loader-circle" />
+            <path d="M35,25 L35,75 M35,50 L65,50 M65,25 L65,75" fill="none" stroke="url(#logo-grad)" stroke-width="8" stroke-linecap="round" class="loader-letter" />
+          </svg>
+        </div>
+        <div class="loader-text-wrapper">
+          <span class="loader-text">INITIALIZING</span>
+          <div class="loader-progress-bar">
+            <div class="loader-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-outline"></div>
+
+    <!-- Canvas Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- App Wrapper -->
+    <div id="app">
+      <!-- Header / Navigation -->
+      <header class="header">
+        <div class="nav-container">
+          <a href="#" class="logo-container magnetic-target">
+            <svg viewBox="0 0 100 100" width="40" height="40" class="logo-svg">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent-primary)" stroke-width="4" />
+              <path d="M35,30 L35,70 M35,50 L65,50 M65,30 L65,70" fill="none" stroke="var(--accent-primary)" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <span class="logo-text">HUZEFA</span>
+          </a>
+
+          <nav class="nav-menu">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Work</a>
+            <a href="#experience" class="nav-link">Journey</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <!-- Funny Panic Mode Button -->
+            <button id="panic-btn" class="panic-btn magnetic-target" title="DO NOT CLICK IN EMERGENCY!">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>PANIC</span>
+            </button>
+
+            <!-- Theme Toggle with Animated Transition -->
+            <button id="theme-toggle" class="theme-toggle magnetic-target" aria-label="Toggle Dark/Light Mode">
+              <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" aria-label="Menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Layout -->
+      <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section">
+          <div class="hero-container">
+            <div class="hero-info">
+              <div class="badge hero-badge">READY TO ACCELERATE</div>
+              <h1 class="hero-title font-syne">
+                Hey, I'm <span class="gradient-text text-glow">Huzefa</span>
+              </h1>
+              <h2 class="hero-subtitle font-space">
+                Creative <span id="typing-text"></span><span class="typing-cursor">|</span>
+              </h2>
+              <p class="hero-description">
+                Building highly interactive, premium web experiences with smooth animations, robust logic, and a splash of humor. I bring design layouts to life and write clean code that doesn't make developers cry.
+              </p>
+              <div class="hero-ctas">
+                <a href="#projects" class="btn btn-primary magnetic-target">
+                  <span>View Projects</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary magnetic-target">
+                  <span>Get In Touch</span>
+                </a>
+              </div>
+            </div>
+            
+            <div class="hero-visual">
+              <div class="visual-orbit-container">
+                <div class="orbit-center magnetic-target" id="hero-avatar-trigger">
+                  <div class="avatar-glow"></div>
+                  <!-- A styled, cute dev avatar SVG code -->
+                  <svg class="dev-avatar" viewBox="0 0 200 200" width="160" height="160">
+                    <circle cx="100" cy="100" r="95" fill="var(--card-bg)" stroke="var(--accent-primary)" stroke-width="4" />
+                    <!-- Hair -->
+                    <path d="M50,85 Q40,40 100,30 Q160,40 150,85 C155,70 145,55 130,55 C120,55 115,65 100,60 C85,65 80,55 70,55 C55,55 45,70 50,85 Z" fill="var(--text-main)" />
+                    <!-- Face -->
+                    <circle cx="100" cy="105" r="50" fill="#ffdbb5" />
+                    <!-- Hair Details overlay -->
+                    <path d="M52,85 C55,68 70,58 85,62 C75,64 68,72 65,85 Z" fill="#2d3748" />
+                    <path d="M148,85 C145,68 130,58 115,62 C125,64 132,72 135,85 Z" fill="#2d3748" />
+                    <!-- Glasses (Premium Dev Touch) -->
+                    <circle cx="82" cy="102" r="18" fill="none" stroke="var(--accent-secondary)" stroke-width="4" />
+                    <circle cx="118" cy="102" r="18" fill="none" stroke="var(--accent-secondary)" stroke-width="4" />
+                    <line x1="100" y1="102" x2="100" y2="102" stroke="var(--accent-secondary)" stroke-width="4" />
+                    <line x1="90" y1="102" x2="110" y2="102" stroke="var(--accent-secondary)" stroke-width="4" />
+                    <!-- Eyes behind glasses -->
+                    <circle cx="82" cy="102" r="3" fill="#2d3748" />
+                    <circle cx="118" cy="102" r="3" fill="#2d3748" />
+                    <!-- Mouth (Interactive Smile) -->
+                    <path id="avatar-mouth" d="M90,122 Q100,132 110,122" fill="none" stroke="#2d3748" stroke-width="3" stroke-linecap="round" />
+                    <!-- Blush -->
+                    <circle cx="68" cy="112" r="5" fill="#ffa0a0" opacity="0.6" />
+                    <circle cx="132" cy="112" r="5" fill="#ffa0a0" opacity="0.6" />
+                    <!-- Developer Hoodie -->
+                    <path d="M50,150 C50,150 70,165 100,165 C130,165 150,150 150,150 L160,195 L40,195 Z" fill="var(--accent-primary)" opacity="0.85" />
+                    <!-- Hoodie strings -->
+                    <line x1="90" y1="165" x2="90" y2="180" stroke="var(--accent-secondary)" stroke-width="3" stroke-linecap="round" />
+                    <line x1="110" y1="165" x2="110" y2="182" stroke="var(--accent-secondary)" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                  <!-- Avatar interactive bubble -->
+                  <div class="avatar-bubble" id="avatar-speech-bubble">Click me to debug! 🐛</div>
+                </div>
+
+                <!-- Floating orbiting tech logos -->
+                <div class="floating-orbit-item orbit-1 magnetic-target" data-tech="HTML5" title="HTML5: Yes, I can write divs. Lots of divs.">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059-.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+                </div>
+                <div class="floating-orbit-item orbit-2 magnetic-target" data-tech="CSS3" title="CSS3: I can center a div without looking it up on StackOverflow.">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm5.09 8.766l.16 1.806h10.38l-.288 3.096-2.858.769-2.894-.783-.186-2.07H7.72l.326 3.992L12 16.715l3.908-1.042.484-5.215H6.59zM5.143 5.143l.16 1.806h13.114l.16-1.806H5.143z"/></svg>
+                </div>
+                <div class="floating-orbit-item orbit-3 magnetic-target" data-tech="JavaScript" title="JavaScript: console.log('hello world') is my second language.">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.268c-.153-.872-.733-1.472-1.74-1.802-.871-.271-1.637-.42-2.207-.66-.63-.27-.87-.51-.87-.93 0-.42.33-.72.96-.72.66 0 .99.3 1.14.9h2.52c-.15-1.593-1.17-2.613-2.91-2.613-1.89 0-3.3 1.05-3.3 2.73 0 1.68 1.08 2.373 2.76 2.91.871.27 1.68.45 2.19.75.54.3.75.57.75.99 0 .48-.48.84-1.29.84-.87 0-1.44-.36-1.65-1.14h-2.58c.24 1.89 1.47 2.82 3.87 2.82 2.22 0 3.66-1.11 3.66-2.97zm-11.455-.42c-.15-.75-.48-1.23-1.2-1.23-.72 0-1.08.39-1.08 1.41V22h-2.73v-5.25c0-2.31 1.29-3.48 3.51-3.48 1.89 0 2.94.99 3.21 2.22l-1.71 1.098z"/></svg>
+                </div>
+                <div class="floating-orbit-item orbit-4 magnetic-target" data-tech="React" title="React: Building interfaces component by component, state by state.">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 8.78c-1.78 0-3.22 1.44-3.22 3.22s1.44 3.22 3.22 3.22 3.22-1.44 3.22-3.22-1.44-3.22-3.22-3.22zm0-5.78C5.37 3 0 5.37 0 12c0 6.63 5.37 9 12 9 6.63 0 12-2.37 12-9 0-6.63-5.37-9-12-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="scroll-indicator magnetic-target" id="scroll-prompt">
+            <span class="scroll-text">SCROLL TO DISCOVER</span>
+            <div class="scroll-mouse">
+              <div class="scroll-wheel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="about-section scroll-reveal">
+          <div class="section-container">
+            <div class="section-header">
+              <span class="section-num font-space">01 //</span>
+              <h2 class="section-title font-syne">About The Architect</h2>
+              <div class="title-line"></div>
+            </div>
+            
+            <div class="about-content">
+              <div class="about-text-column">
+                <h3 class="about-subtitle font-space">I turn coffee into responsive code and interactive magic.</h3>
+                <p class="about-para">
+                  I'm a self-motivated developer located in Pakistan with a keen eye for interactive design. My coding journey started when I tried to customize a website layout and realized that control over the pixels is the ultimate creative superpower. Since then, I've dedicated myself to master the art of frontend mechanics, clean architecture, and smooth motion design.
+                </p>
+                <p class="about-para">
+                  I believe portfolio sites shouldn't be boring resumes printed on a screen. They should be interactive digital playgrounds that show, rather than tell, what a developer is capable of. 
+                </p>
+                <div class="fun-facts-grid">
+                  <div class="fact-card glass magnetic-target">
+                    <span class="fact-emoji">☕</span>
+                    <span class="fact-title">Fuel Type</span>
+                    <span class="fact-value">Double Espresso</span>
+                  </div>
+                  <div class="fact-card glass magnetic-target">
+                    <span class="fact-emoji">🎮</span>
+                    <span class="fact-title">Hobby Code</span>
+                    <span class="fact-value">Game Dev & Physics</span>
+                  </div>
+                  <div class="fact-card glass magnetic-target">
+                    <span class="fact-emoji">⏱️</span>
+                    <span class="fact-title">Vim exit speed</span>
+                    <span class="fact-value">0.45 seconds</span>
+                  </div>
+                  <div class="fact-card glass magnetic-target">
+                    <span class="fact-emoji">🐛</span>
+                    <span class="fact-title">Bugs Created</span>
+                    <span class="fact-value">N + 1</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-bio-column">
+                <div class="bio-terminal-card glass">
+                  <div class="terminal-header">
+                    <div class="terminal-button red"></div>
+                    <div class="terminal-button yellow"></div>
+                    <div class="terminal-button green"></div>
+                    <span class="terminal-title">huzefa_stats.json</span>
+                  </div>
+                  <div class="terminal-body font-space">
+                    <p><span class="t-keyword">const</span> developer = {</p>
+                    <p class="t-indent"><span class="t-prop">name</span>: <span class="t-string">"Huzefa"</span>,</p>
+                    <p class="t-indent"><span class="t-prop">role</span>: <span class="t-string">"Creative Front-End Engineer"</span>,</p>
+                    <p class="t-indent"><span class="t-prop">specialty</span>: <span class="t-string">"Web Aesthetics & Performance"</span>,</p>
+                    <p class="t-indent"><span class="t-prop">currentFocus</span>: [<span class="t-string">"GSAP Animations"</span>, <span class="t-string">"Interactive SVG UI"</span>],</p>
+                    <p class="t-indent"><span class="t-prop">loves</span>: [<span class="t-string">"3D transforms"</span>, <span class="t-string">"Clean syntax"</span>, <span class="t-string">"Easter eggs"</span>],</p>
+                    <p class="t-indent"><span class="t-prop">bugsDefeated</span>: <span class="t-num">404</span>,</p>
+                    <p class="t-indent"><span class="t-prop">isHuman</span>: <span class="t-bool">true</span></p>
+                    <p>};</p>
+                    <p class="t-comment">// double-click this card to format code</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="skills-section scroll-reveal">
+          <div class="section-container">
+            <div class="section-header">
+              <span class="section-num font-space">02 //</span>
+              <h2 class="section-title font-syne">My Toolkit & Superpowers</h2>
+              <div class="title-line"></div>
+            </div>
+
+            <p class="skills-intro">
+              Hover over the technology badges to see the reality index of each skill. I build custom, responsive structures that scale seamlessly.
+            </p>
+
+            <div class="skills-grid">
+              <!-- HTML5 -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="HTML5: Building SEO-optimized, highly semantic markup structures. 99% div-free when appropriate!">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap html-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059-.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+                  </div>
+                  <h3 class="skill-name font-space">HTML5</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 95%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">95%</span>
+                </div>
+                <span class="skill-funny-tag">Can build layouts without losing layouts</span>
+              </div>
+
+              <!-- CSS3 & Animations -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="CSS3 & Animations: Advanced grid systems, 3D CSS transforms, flexbox wizardry, custom properties. Flexbox centers divs in my dreams.">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap css-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm5.09 8.766l.16 1.806h10.38l-.288 3.096-2.858.769-2.894-.783-.186-2.07H7.72l.326 3.992L12 16.715l3.908-1.042.484-5.215H6.59zM5.143 5.143l.16 1.806h13.114l.16-1.806H5.143z"/></svg>
+                  </div>
+                  <h3 class="skill-name font-space">CSS3 / Grid</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 90%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">90%</span>
+                </div>
+                <span class="skill-funny-tag">Div centering success rate: 99.8%</span>
+              </div>
+
+              <!-- JavaScript -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="JavaScript: Modern ES6+, DOM mechanics, Event loops, Async operations. Can write JS without relying on stackoverflow (mostly).">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap js-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.268c-.153-.872-.733-1.472-1.74-1.802-.871-.271-1.637-.42-2.207-.66-.63-.27-.87-.51-.87-.93 0-.42.33-.72.96-.72.66 0 .99.3 1.14.9h2.52c-.15-1.593-1.17-2.613-2.91-2.613-1.89 0-3.3 1.05-3.3 2.73 0 1.68 1.08 2.373 2.76 2.91.871.27 1.68.45 2.19.75.54.3.75.57.75.99 0 .48-.48.84-1.29.84-.87 0-1.44-.36-1.65-1.14h-2.58c.24 1.89 1.47 2.82 3.87 2.82 2.22 0 3.66-1.11 3.66-2.97zm-11.455-.42c-.15-.75-.48-1.23-1.2-1.23-.72 0-1.08.39-1.08 1.41V22h-2.73v-5.25c0-2.31 1.29-3.48 3.51-3.48 1.89 0 2.94.99 3.21 2.22l-1.71 1.098z"/></svg>
+                  </div>
+                  <h3 class="skill-name font-space">JavaScript</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 88%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">88%</span>
+                </div>
+                <span class="skill-funny-tag">Promises kept: 99%, Unhandled: 0</span>
+              </div>
+
+              <!-- React / Next.js -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="React / Next.js: Component lifecycle, hooks, state management, routing, SSR/SSG rendering optimization. Rendering elements like a chef.">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap react-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 8.78c-1.78 0-3.22 1.44-3.22 3.22s1.44 3.22 3.22 3.22 3.22-1.44 3.22-3.22-1.44-3.22-3.22-3.22zm0-5.78C5.37 3 0 5.37 0 12c0 6.63 5.37 9 12 9 6.63 0 12-2.37 12-9 0-6.63-5.37-9-12-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                  </div>
+                  <h3 class="skill-name font-space">React & Frameworks</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 85%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">85%</span>
+                </div>
+                <span class="skill-funny-tag">Knows why it re-renders. Sometimes.</span>
+              </div>
+
+              <!-- Motion Design (GSAP / CSS animations) -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="GSAP & Motion: Timeline controls, ScrollTrigger, stagger animations, morph SVGs, 3D visual triggers. Making code float and dance.">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap gsap-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                  </div>
+                  <h3 class="skill-name font-space">GSAP / Motion</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 80%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">80%</span>
+                </div>
+                <span class="skill-funny-tag">Physics rules are suggestions here</span>
+              </div>
+
+              <!-- Git & Workflow -->
+              <div class="skill-card glass tilt-target magnetic-target" data-desc="Git & Version Control: Merges, branch workflows, git rebases, resolve conflicts. I make commit messages that actual humans can read.">
+                <div class="skill-header">
+                  <div class="skill-icon-wrap git-color">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M23.384 11.41L12.59 0.616a1.686 1.686 0 0 0-2.384 0L8.718 2.103l2.842 2.84a1.69 1.69 0 0 1 2.378 0 1.675 1.675 0 0 1 0 2.377L11.1 10.155a1.693 1.693 0 0 1-2.457.069L5.807 7.382l-.008-.008a1.69 1.69 0 0 1-.008-2.372l2.368-2.368L6.877 1.353.616 7.616a1.686 1.686 0 0 0 0 2.384l10.795 10.794a1.686 1.686 0 0 0 2.384 0l9.59-9.59a1.686 1.686 0 0 0 0-2.384z"/>
+                    </svg>
+                  </div>
+                  <h3 class="skill-name font-space">Git / GitHub</h3>
+                </div>
+                <div class="skill-progress-wrap">
+                  <div class="skill-bar-bg">
+                    <div class="skill-bar-progress" style="width: 85%"></div>
+                  </div>
+                  <span class="skill-percentage font-space">85%</span>
+                </div>
+                <span class="skill-funny-tag">git push --force used responsibly</span>
+              </div>
+            </div>
+            
+            <!-- Floating tooltip element for skills -->
+            <div id="skill-desc-box" class="skill-desc-box glass font-space">
+              <span class="desc-box-title">TOOL INSIGHT</span>
+              <p id="skill-desc-text">Hover over a card to check details.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="projects-section scroll-reveal">
+          <div class="section-container">
+            <div class="section-header">
+              <span class="section-num font-space">03 //</span>
+              <h2 class="section-title font-syne">Recent Creations</h2>
+              <div class="title-line"></div>
+            </div>
+            
+            <p class="projects-intro">
+              Here are premium web projects built with attention to design details, performance metrics, and interactive flows.
+            </p>
+
+            <div class="projects-grid">
+              <!-- Project 1: IUB Portal -->
+              <div class="project-card glass tilt-target">
+                <div class="project-img-wrapper">
+                  <!-- Generated code visual representation for the student portal -->
+                  <div class="project-mockup iub-mockup">
+                    <div class="mockup-header">
+                      <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                      <span class="mockup-url">iub-portal-tau.vercel.app</span>
+                    </div>
+                    <div class="mockup-content">
+                      <div class="mockup-sidebar"></div>
+                      <div class="mockup-body">
+                        <div class="mockup-panel glow-cyan">
+                          <span class="mockup-label">IUB Portal</span>
+                          <span class="mockup-metric">GPA: 4.0</span>
+                        </div>
+                        <div class="mockup-row">
+                          <span class="mockup-block"></span><span class="mockup-block"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-overlay">
+                    <div class="overlay-buttons">
+                      <a href="https://iub-portal-tau.vercel.app/" target="_blank" rel="noopener noreferrer" class="overlay-btn btn-live magnetic-target">
+                        <span>Launch App</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="project-info">
+                  <div class="project-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Vite</span>
+                    <span class="tag">Next.js UI</span>
+                    <span class="tag">Academic</span>
+                  </div>
+                  <h3 class="project-title font-space">IUB Student Portal</h3>
+                  <p class="project-desc">
+                    A comprehensive web portal for university students, offering an elegant dashboard to coordinate coursework, schedule details, grades, and administrative tools in a unified UI.
+                  </p>
+                  <a href="https://iub-portal-tau.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link magnetic-target">
+                    <span>Visit Live Site</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Project 2: Groom Parlor -->
+              <div class="project-card glass tilt-target">
+                <div class="project-img-wrapper">
+                  <!-- Generated code visual representation for the salon portal -->
+                  <div class="project-mockup groom-mockup">
+                    <div class="mockup-header">
+                      <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                      <span class="mockup-url">groom-parlor.vercel.app</span>
+                    </div>
+                    <div class="mockup-content">
+                      <div class="mockup-hero-block">
+                        <span class="mockup-label text-gold">GROOM PARLOR</span>
+                        <span class="mockup-btn">Book Salon Slot</span>
+                      </div>
+                      <div class="mockup-gallery">
+                        <span class="mockup-thumb"></span><span class="mockup-thumb"></span><span class="mockup-thumb"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-overlay">
+                    <div class="overlay-buttons">
+                      <a href="https://groom-parlor.vercel.app/" target="_blank" rel="noopener noreferrer" class="overlay-btn btn-live magnetic-target">
+                        <span>Launch App</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="project-info">
+                  <div class="project-tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">Vanilla CSS</span>
+                    <span class="tag">Booking SDK</span>
+                    <span class="tag">E-Commerce</span>
+                  </div>
+                  <h3 class="project-title font-space">Groom Parlor</h3>
+                  <p class="project-desc">
+                    An ultra-premium, interactive grooming salon booking application. Features custom haircut style selectors, service catalog configurations, and a seamless reservation system.
+                  </p>
+                  <a href="https://groom-parlor.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link magnetic-target">
+                    <span>Visit Live Site</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Experience / Journey Section -->
+        <section id="experience" class="experience-section scroll-reveal">
+          <div class="section-container">
+            <div class="section-header">
+              <span class="section-num font-space">04 //</span>
+              <h2 class="section-title font-syne">Professional Journey</h2>
+              <div class="title-line"></div>
+            </div>
+
+            <div class="timeline-container">
+              <!-- Timeline Bar -->
+              <div class="timeline-bar">
+                <div class="timeline-progress"></div>
+              </div>
+
+              <!-- Timeline Item 1 -->
+              <div class="timeline-item left">
+                <div class="timeline-dot magnetic-target"></div>
+                <div class="timeline-card glass scroll-reveal-item">
+                  <div class="time-badge font-space">2024 - PRESENT</div>
+                  <h3 class="timeline-role font-space">Senior Interactive Developer</h3>
+                  <h4 class="timeline-company gradient-text">Freelance Projects & Web Agency</h4>
+                  <p class="timeline-desc">
+                    Designing and implementing production-ready websites and highly interactive UI components for global clients. Optimized client assets reducing build sizes by 40% and improved animation frameworks for high frame rates on budget devices.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 2 -->
+              <div class="timeline-item right">
+                <div class="timeline-dot magnetic-target"></div>
+                <div class="timeline-card glass scroll-reveal-item">
+                  <div class="time-badge font-space">2022 - 2024</div>
+                  <h3 class="timeline-role font-space">Frontend Developer</h3>
+                  <h4 class="timeline-company gradient-text">Tech Solutions Lab</h4>
+                  <p class="timeline-desc">
+                    Collaborated on building modular React dashboard systems and single-page apps. Built complex state architectures, API integrations, and customized SVG layouts. Refactored static CSS styles into responsive utility design frameworks.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 3 -->
+              <div class="timeline-item left">
+                <div class="timeline-dot magnetic-target"></div>
+                <div class="timeline-card glass scroll-reveal-item">
+                  <div class="time-badge font-space">2020 - 2022</div>
+                  <h3 class="timeline-role font-space">Junior UI Developer</h3>
+                  <h4 class="timeline-company gradient-text">Digital Craft Studios</h4>
+                  <p class="timeline-desc">
+                    Developed interactive newsletters, responsive landing pages, and implemented HTML/CSS templates. Explored core Javascript principles, layout design, and micro-interactions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="contact-section scroll-reveal">
+          <div class="section-container">
+            <div class="section-header">
+              <span class="section-num font-space">05 //</span>
+              <h2 class="section-title font-syne">Start a Conversation</h2>
+              <div class="title-line"></div>
+            </div>
+
+            <div class="contact-wrapper">
+              <div class="contact-info-column">
+                <h3 class="contact-subtitle font-space">Let's create something memorable.</h3>
+                <p class="contact-para">
+                  Have an exciting project, a role opening, or just want to tell me about a bug you found? Drop me a message. I'm always open to discuss custom designs, animation timelines, and how to improve web performance.
+                </p>
+                
+                <div class="contact-details">
+                  <div class="contact-detail-item magnetic-target">
+                    <span class="detail-icon">📧</span>
+                    <div>
+                      <span class="detail-label font-space">Email Me</span>
+                      <a href="mailto:huzefa.dev@example.com" class="detail-value">huzefa.dev@example.com</a>
+                    </div>
+                  </div>
+                  <div class="contact-detail-item magnetic-target">
+                    <span class="detail-icon">📍</span>
+                    <div>
+                      <span class="detail-label font-space">Current Location</span>
+                      <span class="detail-value">Pakistan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-form-column">
+                <form id="portfolio-contact-form" class="contact-form glass" onsubmit="event.preventDefault();">
+                  <div class="form-row">
+                    <div class="input-group">
+                      <input type="text" id="form-name" required placeholder=" " />
+                      <label for="form-name" class="font-space">Your Name</label>
+                      <div class="input-glow-line"></div>
+                    </div>
+                    <div class="input-group">
+                      <input type="email" id="form-email" required placeholder=" " />
+                      <label for="form-email" class="font-space">Your Email</label>
+                      <div class="input-glow-line"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="input-group text-area-group">
+                    <textarea id="form-message" required rows="5" placeholder=" "></textarea>
+                    <label for="form-message" class="font-space">Project Details or Friendly Message</label>
+                    <div class="input-glow-line"></div>
+                  </div>
+
+                  <button type="submit" id="form-submit-btn" class="btn btn-submit btn-primary magnetic-target">
+                    <span>Send Transmission</span>
+                    <svg class="send-plane-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </form>
+                <!-- Submission response popups (Funny interactions) -->
+                <div id="form-feedback-card" class="form-feedback-card glass font-space">
+                  <span class="feedback-icon">🚀</span>
+                  <p id="form-feedback-text">Message compressed and launched into hyperspace!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer & Global Easter Eggs -->
+      <footer class="footer">
+        <div class="footer-container">
+          <p class="copyright font-space">
+            &copy; 2026 Huzefa. Engineered with passion, coffee, and slightly buggy JS.
+          </p>
+          <div class="social-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link magnetic-target" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.30 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577v-2.234c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.22.694.825.576C20.565 21.795 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link magnetic-target" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hidden Rocket Easter Egg Button -->
+        <button id="rocket-easter-egg" class="rocket-easter-egg magnetic-target" title="Click to launch development rocket!">🚀</button>
+      </footer>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
